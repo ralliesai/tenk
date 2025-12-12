@@ -30,14 +30,14 @@ tenk automates all of that. It fetches filings from SEC EDGAR, indexes them loca
 
 ## Features
 
-- **RAG** over SEC filings with a local vector database (10-K, 10-Q)
-- **Auto-downloads** filings from SEC EDGAR
-- **Citations** with links to source documents
-- **Stock data** via Yahoo Finance
-- **Web search** for data not in filings
-- **Excel generation** for tables and financial models
-- **Export** answers to PDF, DOCX, or Excel
-- **Conversation memory** with auto-summarization
+- ✅ **RAG** over SEC filings with a local vector database (10-K, 10-Q)
+- ✅ **Auto-downloads** filings from SEC EDGAR
+- ✅ **Citations** with links to source documents
+- ✅ **Stock data** via Yahoo Finance
+- ✅ **Web search** for data not in filings
+- ✅ **Excel generation** for tables and financial models
+- ✅ **Export** answers to PDF, DOCX, or Excel
+- ✅ **Conversation memory** with auto-summarization
 
 ## Requirements
 
