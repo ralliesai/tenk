@@ -20,7 +20,7 @@ tenk lets you have a conversation with SEC filings. Instead of manually reading 
 
 <div align="center">
 
-<video src="static/demo.mp4" width="100%" autoplay loop muted></video>
+<img src="static/demo.gif" alt="tenk demo" width="100%">
 
 </div>
 
