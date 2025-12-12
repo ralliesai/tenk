@@ -16,15 +16,15 @@
 
 tenk lets you have a conversation with SEC filings. Instead of manually reading through hundreds of pages of 10-K and 10-Q reports, just ask questions in plain English and get answers with direct citations to the source.
 
-#### How is this different from ChatGPT?
+#### Why not just use ChatGPT?
 
-ChatGPT doesn't have access to SEC filings, and even if you paste content in, it hallucinates and can't cite sources. tenk:
+You could copy-paste filings into ChatGPT, but:
 
-- **Downloads actual filings** from SEC EDGAR
-- **Searches semantically** through the documents to find relevant sections
-- **Cites everything** with links back to the original filing
-- **Remembers context** so you can have a real conversation
-- **Creates Excel files** when you need tables or financial data
+- 10-Ks are 100+ pages - you can't paste them all
+- You definitely can't paste multiple filings to compare companies
+- You'd have to manually find and download each filing first
+
+tenk automates all of that. It fetches filings from SEC EDGAR, indexes them locally, and lets you query across multiple filings at once.
 
 ## Features
 
