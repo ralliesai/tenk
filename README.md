@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="static/banner.jpg" alt="tenk banner" width="100%">
+
 # tenk
 
 **Talk to SEC filings with AI**
