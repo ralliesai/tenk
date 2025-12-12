@@ -1,8 +1,30 @@
+<div align="center">
+
 # tenk
 
-Talk to SEC filings with AI. Ask questions about 10-K and 10-Q filings, get answers with citations, and export to PDF/DOCX/Excel.
+**Talk to SEC filings with AI**
 
-Built for hedge fund analysts who want fast, accurate, and thorough research.
+*Ask questions about 10-K and 10-Q filings, get answers with citations*
+
+[![Python](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
+[![Rallies.ai](https://img.shields.io/badge/Built%20by-Rallies.ai-ff6b6b.svg)](https://rallies.ai)
+
+</div>
+
+## What is tenk?
+
+tenk lets you have a conversation with SEC filings. Instead of manually reading through hundreds of pages of 10-K and 10-Q reports, just ask questions in plain English and get answers with direct citations to the source.
+
+#### How is this different from ChatGPT?
+
+ChatGPT doesn't have access to SEC filings, and even if you paste content in, it hallucinates and can't cite sources. tenk:
+
+- **Downloads actual filings** from SEC EDGAR
+- **Searches semantically** through the documents to find relevant sections
+- **Cites everything** with links back to the original filing
+- **Remembers context** so you can have a real conversation
+- **Creates Excel files** when you need tables or financial data
 
 ## Features
 
@@ -63,10 +85,10 @@ tenk "What are Apple's main risk factors?"
 ## How it works
 
 1. **Check available filings** - Queries SEC EDGAR to see what's available
-2. **Download & index** - Downloads filings and chunks them into a local vector database (DuckDB)
-3. **Semantic search** - Uses sentence-transformers to find relevant passages
-4. **AI analysis** - Sends context to the LLM to generate answers with citations
-5. **Export** - Optionally export answers to PDF, DOCX, or Excel
+2. **Download & index** - Downloads filings and chunks them into a local vector database
+3. **Semantic search** - Finds relevant passages using sentence-transformers
+4. **AI analysis** - Generates answers with citations
+5. **Export** - Optionally export to PDF, DOCX, or Excel
 
 ## Configuration
 
@@ -108,6 +130,8 @@ Both are created automatically in your current working directory.
 
 GPL-3.0 - see [LICENSE](LICENSE)
 
-## Built by
+---
 
-[Rallies.ai](https://rallies.ai)
+<div align="center">
+  Built by <a href="https://rallies.ai">Rallies.ai</a>
+</div>
