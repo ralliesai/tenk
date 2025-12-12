@@ -88,7 +88,6 @@ async def run_query(query, conversation=None, oneshot=False):
         if not waiting_stopped:
             term.stop_waiting()
         if live:
-            term.update_live_panel(live, strip_citations(answer_text), streaming=False)
             live.__exit__(None, None, None)
     return strip_citations(answer_text), result
 

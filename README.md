@@ -18,6 +18,12 @@
 
 tenk lets you have a conversation with SEC filings. Instead of manually reading through hundreds of pages of 10-K and 10-Q reports, just ask questions in plain English and get answers with direct citations to the source.
 
+<div align="center">
+
+<video src="static/demo.mp4" width="100%" autoplay loop muted></video>
+
+</div>
+
 #### Why not just use ChatGPT?
 
 You could copy-paste filings into ChatGPT, but:

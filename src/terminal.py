@@ -112,32 +112,11 @@ def print_prompt():
 def print_bye():
     console.print("\n[dim]Bye![/dim]")
 
-class LivePanel:
-    def __init__(self):
-        self.live = Live(console=console, refresh_per_second=10)
-        self.dot_count = 0
-
-    def __enter__(self):
-        self.live.__enter__()
-        return self
-
-    def __exit__(self, *args):
-        self.live.__exit__(*args)
-
-    def update(self, text: str, streaming: bool = True):
-        if streaming:
-            self.dot_count = (self.dot_count % 3) + 1
-            dots = "." * self.dot_count
-            content = text + f"\n\n[dim]{dots}[/dim]"
-        else:
-            content = text
-        self.live.update(Panel(Markdown(content), border_style="bright_cyan"))
-
 def create_live_panel():
-    return LivePanel()
+    return Live(console=console, refresh_per_second=10)
 
-def update_live_panel(live, text: str, streaming: bool = True):
-    live.update(text, streaming)
+def update_live_panel(live, text: str):
+    live.update(Panel(Markdown(text), border_style="bright_cyan"))
 
 def get_input_with_export(answer_text: str, has_table_fn) -> str:
     console.print()
