@@ -30,7 +30,7 @@ tenk automates all of that. It fetches filings from SEC EDGAR, indexes them loca
 
 ## Features
 
-- **Semantic search** over SEC filings (10-K, 10-Q)
+- **RAG** over SEC filings with a local vector database (10-K, 10-Q)
 - **Auto-downloads** filings from SEC EDGAR
 - **Citations** with links to source documents
 - **Stock data** via Yahoo Finance
@@ -135,5 +135,5 @@ GPL-3.0 - see [LICENSE](LICENSE)
 ---
 
 <div align="center">
-  Built by <a href="https://rallies.ai">Rallies.ai</a>
+  Built with ❤️ by <a href="https://rallies.ai">Rallies.ai</a>
 </div>
