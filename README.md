@@ -2,7 +2,7 @@
 
 <img src="static/banner.jpg" alt="tenk banner" width="100%">
 
-# tenk
+# [tenk](https://rallies.ai) by [rallies.ai](https://rallies.ai)
 
 **Talk to SEC filings with AI**
 
