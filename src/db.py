@@ -33,7 +33,12 @@ model = SentenceTransformer(config["embeddings"]["model"])
 
 loading_done = True
 loading_thread.join()
-term.show_ready()
+
+def show_ready_message(has_query=False):
+    if has_query:
+        term.show_working()
+    else:
+        term.show_ready()
 
 
 def init_db():

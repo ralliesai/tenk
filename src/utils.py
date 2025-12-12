@@ -1,4 +1,5 @@
 import os
+import re
 import json
 import yaml
 from openai import OpenAI
@@ -15,6 +16,11 @@ exports_dir = config["exports"]["dir"]
 if not os.path.isabs(exports_dir):
     exports_dir = os.path.join(os.getcwd(), exports_dir)
 os.makedirs(exports_dir, exist_ok=True)
+
+CITATION_PATTERN = re.compile(r'\s*(?:cite)?turn\d+search\d+(?:turn\d+search\d+)*\s*')
+
+def strip_citations(text: str) -> str:
+    return CITATION_PATTERN.sub('', text)
 
 
 def download_container_file(container_id: str, file_id: str, filename: str) -> str:

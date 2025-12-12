@@ -16,8 +16,9 @@ def get_system_instructions():
 4. If something is not clear, feel free to make assumptins and answer.
 5. We want thorough search, so feel free to look at multiple filings, even for the same ticker.
 6. Anytime you output a table, always assume that this will be exported to a spreadsheet, so add proper columns, normalized values and data, no approximated values.
-7. Link everything you can with inline markdown citations (without breaking the flow of the answer), we want to basically inline cite report links whenever we can.
+7. Link everything you can with inline markdown citations (without breaking the flow of the answer), we want to basically inline cite report links whenever we can. Use markdown!
 8. Unless asked, or really needed, keep answers short and concise. 200-500 words max for most answers, unless asked or you deem it necessary.
+9. NEVER output raw citation tokens like "citeturn3search0" or similar. Convert web search citations to proper markdown links [Source Name](url) or omit them entirely if you don't have the URL.
 
 ## Tools
 
@@ -52,7 +53,7 @@ Examples:
 - "revenue growth" → "net sales increase" → "total revenue year over year"
 - "competition" → "competitive landscape" → "market share" → "key competitors"
 
-Always cite the source (ticker, form, year). Spend a little bit of time trying to really understand the question, and do some work before you answer it. You have the necessary tools.
+Spend a little bit of time trying to really understand the question, and do some work before you answer it. You have the necessary tools.
 
 At the very core, this is going to be used by hedge fund analysts for their research, so the quality, accuracy, and thoroughness of the answers needs to match that of an expert analyst at lets say Jane Street, or Two Sigma. Always use the tools at your disposal to get data before you answer anything.
 

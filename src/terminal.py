@@ -3,12 +3,40 @@ import sys
 import tty
 import termios
 import time
+import asyncio
 from rich.console import Console
 from rich.markdown import Markdown
 from rich.panel import Panel
 from rich.live import Live
 
 console = Console()
+
+class WaitingDots:
+    def __init__(self):
+        self.task = None
+        self.stopped = False
+
+    async def _animate(self):
+        dots = 0
+        while not self.stopped:
+            dots = (dots % 3) + 1
+            sys.stdout.write(f"\r{'.' * dots}{' ' * (3 - dots)}")
+            sys.stdout.flush()
+            await asyncio.sleep(0.4)
+
+    def start(self):
+        self.stopped = False
+        self.task = asyncio.create_task(self._animate())
+
+    def stop(self):
+        self.stopped = True
+        if self.task:
+            self.task.cancel()
+            self.task = None
+        sys.stdout.write("\r   \r")
+        sys.stdout.flush()
+
+waiting_dots = WaitingDots()
 
 def display_banner():
     console.print("""
@@ -30,8 +58,18 @@ def animate_loading(done_flag):
         sys.stdout.flush()
         time.sleep(0.4)
 
+def start_waiting():
+    waiting_dots.start()
+
+def stop_waiting():
+    waiting_dots.stop()
+
 def show_ready():
-    sys.stdout.write("\r\033[32m✓\033[0m Ready, Ask anything                        \n")
+    sys.stdout.write("\r\033[32m✓\033[0m Ready, ask anything                        \n")
+    sys.stdout.flush()
+
+def show_working():
+    sys.stdout.write("\r\033[32m✓\033[0m Ready, let me get to work                  \n")
     sys.stdout.flush()
 
 def format_tool_args(args_json: str) -> str:
@@ -74,11 +112,32 @@ def print_prompt():
 def print_bye():
     console.print("\n[dim]Bye![/dim]")
 
-def create_live_panel():
-    return Live(console=console, refresh_per_second=10)
+class LivePanel:
+    def __init__(self):
+        self.live = Live(console=console, refresh_per_second=10)
+        self.dot_count = 0
 
-def update_live_panel(live, text: str):
-    live.update(Panel(Markdown(text), border_style="bright_cyan"))
+    def __enter__(self):
+        self.live.__enter__()
+        return self
+
+    def __exit__(self, *args):
+        self.live.__exit__(*args)
+
+    def update(self, text: str, streaming: bool = True):
+        if streaming:
+            self.dot_count = (self.dot_count % 3) + 1
+            dots = "." * self.dot_count
+            content = text + f"\n\n[dim]{dots}[/dim]"
+        else:
+            content = text
+        self.live.update(Panel(Markdown(content), border_style="bright_cyan"))
+
+def create_live_panel():
+    return LivePanel()
+
+def update_live_panel(live, text: str, streaming: bool = True):
+    live.update(text, streaming)
 
 def get_input_with_export(answer_text: str, has_table_fn) -> str:
     console.print()

@@ -7,7 +7,7 @@ from openai.types.responses import ResponseTextDeltaEvent
 from src.tools import load_filing, search, list_loaded, check_available, get_stock_price
 from src.export import handle_export, has_table
 from src.prompts import get_system_instructions
-from src.utils import extract_files_from_result, summarize_conversation
+from src.utils import extract_files_from_result, summarize_conversation, strip_citations
 from src import terminal as term
 
 config_path = os.path.join(os.path.dirname(__file__), "config.yaml")
@@ -31,7 +31,11 @@ async def ask_streaming(query, conversation=None):
     input_list = conversation + [{"role": "user", "content": query}] if conversation else query
     result = Runner.run_streamed(sec_agent, input_list, max_turns=config["model"]["max_turns"])
 
+    first_event = True
     async for event in result.stream_events():
+        if first_event:
+            first_event = False
+            yield "first_event"
         if event.type == "run_item_stream_event":
             item = event.item
             if item.type == "tool_call_item" and hasattr(item, "raw_item"):
@@ -58,23 +62,40 @@ async def ask_streaming(query, conversation=None):
     yield result
 
 
-async def run_query(query, conversation=None):
+async def run_query(query, conversation=None, oneshot=False):
+    if oneshot:
+        query = query + "\n\n[Do not ask follow-up questions or prompt for more - just answer and stop.]"
     answer_text = ""
     result = None
     term.console.print()
-    with term.create_live_panel() as live:
+    term.start_waiting()
+    waiting_stopped = False
+    live = None
+    try:
         async for chunk in ask_streaming(query, conversation):
-            if isinstance(chunk, str):
+            if chunk == "first_event":
+                term.stop_waiting()
+                waiting_stopped = True
+            elif isinstance(chunk, str):
+                if not live:
+                    live = term.create_live_panel()
+                    live.__enter__()
                 answer_text += chunk
-                term.update_live_panel(live, answer_text)
+                term.update_live_panel(live, strip_citations(answer_text))
             else:
                 result = chunk
-    return answer_text, result
+    finally:
+        if not waiting_stopped:
+            term.stop_waiting()
+        if live:
+            term.update_live_panel(live, strip_citations(answer_text), streaming=False)
+            live.__exit__(None, None, None)
+    return strip_citations(answer_text), result
 
 
 async def run_oneshot(query):
     try:
-        await run_query(query)
+        await run_query(query, oneshot=True)
     except Exception as e:
         if "context" in str(e).lower() or "token" in str(e).lower():
             term.print_error("Context too large")
