@@ -7,7 +7,7 @@ name = "tenk"
 version = "0.1.1"
 description = "Talk to SEC filings with AI"
 readme = "README.md"
-license = {text = "GPL-3.0"}
+license = {text = "Personal Use License"}
 requires-python = ">=3.10"
 authors = [
     {name = "Rallies.ai", email = "support@rallies.ai"}
@@ -16,7 +16,7 @@ keywords = ["sec", "filings", "ai", "finance", "investing", "10-K", "10-Q"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Financial and Insurance Industry",
-    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+    "License :: Other/Proprietary License",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",

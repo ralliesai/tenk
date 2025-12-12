@@ -9,7 +9,7 @@
 *Ask questions about 10-K and 10-Q filings, get answers with citations*
 
 [![Python](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
+[![License](https://img.shields.io/badge/License-Personal%20Use-blue.svg)](LICENSE)
 [![Rallies.ai](https://img.shields.io/badge/Built%20by-Rallies.ai-ff6b6b.svg)](https://rallies.ai)
 
 </div>
@@ -136,7 +136,7 @@ Both are created automatically in your current working directory.
 
 ## License
 
-GPL-3.0 - see [LICENSE](LICENSE)
+Personal Use License - free for personal and non-commercial use. Commercial use prohibited. See [LICENSE](LICENSE) for details.
 
 ---
 
