@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tenk"
-version = "0.1.1"
+version = "0.1.2"
 description = "Talk to SEC filings with AI"
 readme = "README.md"
 license = {text = "Personal Use License"}
