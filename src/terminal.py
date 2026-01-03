@@ -127,6 +127,17 @@ def get_input_with_export(answer_text: str, has_table_fn) -> str:
         console.print("[dim]Export:[/dim] [bright_cyan][1][/bright_cyan] PDF  [bright_cyan][2][/bright_cyan] DOCX", justify="right")
     console.print("[bright_cyan]> [/bright_cyan]", end="")
 
+    if not sys.stdin.isatty():
+        user_input = input()
+        if user_input == '1':
+            return ('export', 'pdf')
+        elif user_input == '2':
+            return ('export', 'docx')
+        elif user_input == '3' and show_excel:
+            return ('export', 'xlsx')
+        else:
+            return ('input', user_input)
+
     fd = sys.stdin.fileno()
     old_settings = termios.tcgetattr(fd)
 
