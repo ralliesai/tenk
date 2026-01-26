@@ -1,0 +1,344 @@
+manifest:
+  version: "0.1.2"
+  schema: https://a2as.org/cert/schema
+  subject:
+    name: ralliesai/tenk
+    source: https://github.com/ralliesai/tenk
+    branch: main
+    commit: "a71a1b84"
+    scope: [src/__init__.py, src/agent.py, src/db.py, src/export.py, src/prompts.py, src/tools.py, src/utils.py]
+  issued:
+    by: A2AS.org
+    at: '2026-01-26T16:12:36Z'
+  signatures:
+    digest: sha256:MihqfIKDPAW-8R5pPEJWZ71iNFJGY77Q03PPm3hMufU
+    key: ed25519:JpPJXnz4IhmqZnHv_7fGnivppBNy53JDQMMQdu29N-o
+    sig: ed25519:2AmsIkGH9-oJHzvPAjCimFeXwc8yJufO0qzNXnB1DG83IFrVDnlY79Vq2rkSZog4VXftMK1m9fI-uW_T6ozIBg
+
+agents:
+  sec_agent:
+    type: instance
+    models: [model]
+    tools: [load_filing, search, list_loaded, check_available, get_stock_price, code_interpreter, WebSearchTool]
+    params:
+      name: SEC Filing Analyst
+      instructions: [get_system_instructions()]
+
+models:
+  model:
+    type: variable
+    agents: [sec_agent]
+
+tools:
+  check_available:
+    type: variable
+    agents: [sec_agent]
+    params:
+      dynamic: "True"
+      description: |-
+        Check what filings are available on SEC EDGAR for one or more companies.
+
+        Args:
+            tickers: List of stock tickers (e.g., ["AAPL", "TSLA"])
+  code_interpreter:
+    type: wrapper
+    agents: [sec_agent]
+  get_stock_price:
+    type: variable
+    agents: [sec_agent]
+    params:
+      dynamic: "True"
+      description: |-
+        Get latest stock price and key metrics for a ticker using Yahoo Finance.
+
+        Args:
+            ticker: Stock ticker (e.g., "AAPL")
+  list_loaded:
+    type: variable
+    agents: [sec_agent]
+    params:
+      dynamic: "True"
+      description: |-
+        List filings in the local database.
+
+        Args:
+            ticker: Optional - filter by ticker, or None for all
+  load_filing:
+    type: variable
+    agents: [sec_agent]
+    params:
+      dynamic: "True"
+      description: |-
+        Download and index a single SEC filing.
+
+        Args:
+            ticker: Stock ticker (e.g., "AAPL")
+            form: "10-K" for annual or "10-Q" for quarterly
+            year: Fiscal year
+            quarter: 1-4 for 10-Q (ignored for 10-K)
+  search:
+    type: variable
+    agents: [sec_agent]
+    params:
+      dynamic: "True"
+      description: |-
+        Semantic search over loaded SEC filings (RAG retrieval).
+
+        Args:
+            queries: List of natural language queries - use varied phrasings for better results
+                     (e.g., ["risk factors", "Item 1A", "competitive threats"])
+            ticker: Stock ticker
+            year: Optional - filter to specific year
+            quarter: Optional - filter to specific quarter (0 for 10-K, 1-4 for 10-Q)
+
+        Tips: Pass multiple query variations to get better coverage. Use section names like
+        "Item 1A Risk Factors", "Item 7 MD&A", "Item 1 Business" for targeted search.
+  WebSearchTool:
+    type: module
+    agents: [sec_agent]
+
+imports:
+  Agent: agents.Agent
+  Alignment: openpyxl.styles.Alignment
+  asyncio: asyncio
+  BeautifulSoup: bs4.BeautifulSoup
+  Border: openpyxl.styles.Border
+  check_available: src.tools.check_available
+  CodeInterpreterTool: agents.CodeInterpreterTool
+  Company: edgar.Company
+  datetime: datetime.datetime
+  db: src.db
+  Document: docx.Document
+  duckdb: duckdb
+  extract_files_from_result: src.utils.extract_files_from_result
+  Font: openpyxl.styles.Font
+  function_tool: agents.function_tool
+  get_stock_price: src.tools.get_stock_price
+  get_system_instructions: src.prompts.get_system_instructions
+  handle_export: src.export.handle_export
+  has_table: src.export.has_table
+  HTML: weasyprint.HTML
+  Inches: docx.shared.Inches
+  json: json
+  list_loaded: src.tools.list_loaded
+  load_filing: src.tools.load_filing
+  markdown: markdown.markdown
+  np: numpy
+  OpenAI: openai.OpenAI
+  openpyxl: openpyxl
+  os: os
+  Pt: docx.shared.Pt
+  re: re
+  ResponseTextDeltaEvent: openai.types.responses.ResponseTextDeltaEvent
+  run_interactive: src.agent.run_interactive
+  run_oneshot: src.agent.run_oneshot
+  Runner: agents.Runner
+  search: src.tools.search
+  sec_agent: src.agent.sec_agent
+  SentenceTransformer: sentence_transformers.SentenceTransformer
+  set_identity: edgar.set_identity
+  show_ready_message: src.db.show_ready_message
+  Side: openpyxl.styles.Side
+  strip_citations: src.utils.strip_citations
+  summarize_conversation: src.utils.summarize_conversation
+  sys: sys
+  term: src.terminal
+  threading: threading
+  WebSearchTool: agents.WebSearchTool
+  yaml: yaml
+  yf: yfinance
+
+functions:
+  add_filing:
+    type: sync
+    module: src.db
+    args: [ticker, form, year, quarter, text, url]
+  add_inline:
+    type: sync
+    module: src.export
+    args: [paragraph, elem]
+  ask_streaming:
+    type: async
+    module: src.agent
+    args: [query, conversation]
+  check_available:
+    type: tool
+    module: src.tools
+    args: [tickers]
+    params:
+      returns: dict
+  chunk_text:
+    type: sync
+    module: src.db
+    args: [text]
+    params:
+      returns: list[str]
+  done_flag:
+    type: sync
+    module: src.db
+  download_container_file:
+    type: sync
+    module: src.utils
+    args: [container_id, file_id, filename]
+    params:
+      returns: str
+  estimate_tokens:
+    type: sync
+    module: src.utils
+    args: [conversation]
+    params:
+      returns: int
+  export_docx:
+    type: sync
+    module: src.export
+    args: [content]
+    params:
+      returns: str
+  export_pdf:
+    type: sync
+    module: src.export
+    args: [content]
+    params:
+      returns: str
+  export_xlsx:
+    type: sync
+    module: src.export
+    args: [content]
+    params:
+      returns: str
+  extract_files_from_result:
+    type: sync
+    module: src.utils
+    args: [result]
+    params:
+      returns: list[str]
+  get_filename:
+    type: sync
+    module: src.export
+    args: [ext]
+    params:
+      returns: str
+  get_stock_price:
+    type: tool
+    module: src.tools
+    args: [ticker]
+    params:
+      returns: dict
+  get_system_instructions:
+    type: sync
+    module: src.prompts
+  handle_export:
+    type: sync
+    module: src.export
+    args: [choice, content]
+    params:
+      returns: str
+  has_filing:
+    type: sync
+    module: src.db
+    args: [ticker, form, year, quarter]
+    params:
+      returns: bool
+  has_table:
+    type: sync
+    module: src.export
+    args: [content]
+    params:
+      returns: bool
+  init_db:
+    type: sync
+    module: src.db
+  list_filings:
+    type: sync
+    module: src.db
+    args: [ticker]
+    params:
+      returns: list[dict]
+  list_loaded:
+    type: tool
+    module: src.tools
+    args: [ticker]
+    params:
+      returns: list[dict]
+  load_filing:
+    type: tool
+    module: src.tools
+    args: [ticker, form, year, quarter]
+    params:
+      returns: dict
+  main:
+    type: sync
+    module: src.cli
+  md_to_html:
+    type: sync
+    module: src.export
+    args: [content]
+    params:
+      returns: str
+  run_interactive:
+    type: async
+    module: src.agent
+  run_oneshot:
+    type: async
+    module: src.agent
+    args: [query]
+  run_query:
+    type: async
+    module: src.agent
+    args: [query, conversation, oneshot]
+  search:
+    type: tool
+    module: src.tools
+    args: [queries, ticker, year, quarter]
+    params:
+      returns: dict
+  show_ready_message:
+    type: sync
+    module: src.db
+    args: [has_query]
+  strip_citations:
+    type: sync
+    module: src.utils
+    args: [text]
+    params:
+      returns: str
+  summarize_conversation:
+    type: sync
+    module: src.utils
+    args: [conversation]
+    params:
+      returns: list
+
+files:
+  config.yaml:
+    type: literal
+    actions: [read]
+    params:
+      caller: [os.path.join]
+  config_path:
+    type: variable
+    actions: [read]
+    params:
+      caller: [open, yaml.safe_load]
+      alias: [f]
+  db_path:
+    type: variable
+    actions: [read]
+    params:
+      caller: [os.path.dirname]
+  exports_dir:
+    type: variable
+    actions: [read]
+    params:
+      caller: [os.makedirs]
+  f.path:
+    type: variable
+    actions: [read]
+    params:
+      caller: [os.path.basename]
+  filepath:
+    type: variable
+    actions: [write, read]
+    params:
+      caller: [open, doc.save, wb.save]
+      alias: [f]
